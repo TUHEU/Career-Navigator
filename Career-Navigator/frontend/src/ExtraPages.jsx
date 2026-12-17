@@ -1,0 +1,38 @@
+import React,{useState} from 'react'
+import './ExtraPages.css'
+
+const api=async(path,options={})=>{const headers={...(options.body instanceof FormData?{}:{'Content-Type':'application/json'}),...options.headers};const r=await fetch(path,{...options,headers,credentials:'include'});const d=await r.json().catch(()=>({}));if(!r.ok)throw new Error(d.detail||d.error||'Request failed');return d}
+const json=(method,body)=>({method,body:JSON.stringify(body)})
+
+export function ResumeBuilder({profile,data,act,refresh}){
+ const [title,setTitle]=useState('My career resume'),[template,setTemplate]=useState('classic'),[resume,setResume]=useState(null)
+ return <div className="cn-grid"><section className="cn-card"><h3>Build a resume from your profile</h3><label>Resume name<input value={title} onChange={e=>setTitle(e.target.value)}/></label><label>Template<select value={template} onChange={e=>setTemplate(e.target.value)}>{['classic','modern','minimal','creative','professional','executive'].map(t=><option key={t}>{t}</option>)}</select></label><p>Review your profile information before saving. Use Print to save the A4 resume as PDF.</p><button className="cn-primary" onClick={()=>act(async()=>{const r=await api('/api/resumes',json('POST',{title,template}));setResume(r);refresh()})}>Create and save resume</button>{data.map(r=><div className="cn-row" key={r.id}><div><b>{r.title}</b><small>{r.template} · saved {new Date(r.updated_at).toLocaleDateString()}</small></div><button onClick={()=>setResume(r)}>Preview</button><button onClick={()=>act(async()=>{await api(`/api/resumes/${r.id}`,{method:'DELETE'});if(resume?.id===r.id)setResume(null);refresh()})}>Delete</button></div>)}</section>{resume&&<section className={`cn-card resume-preview template-${resume.template}`}><h2>{resume.data.name}</h2><p>{resume.data.headline}</p><small>{resume.data.email} · {resume.data.personal_phone} · {resume.data.location}</small><hr/><h3>Profile</h3><p>{resume.data.about}</p><h3>Experience</h3><p>{resume.data.experience}</p><h3>Education</h3><p>{resume.data.education}</p><h3>Skills</h3><p>{(resume.data.skills||[]).join(' · ')}</p>{(resume.data.projects||[]).length>0&&<><h3>Projects</h3>{resume.data.projects.map(p=><p key={p.id}><b>{p.title}</b> — {p.description}</p>)}</>}<button className="no-print" onClick={()=>window.print()}>Print / save as PDF</button></section>}</div>
+}
+
+export function Portfolio({data,act,refresh}){
+ const [form,setForm]=useState({title:'',description:'',url:'',skills:''})
+ return <div className="cn-grid"><section className="cn-card"><h3>Add a portfolio project</h3><label>Project name<input value={form.title} onChange={e=>setForm({...form,title:e.target.value})}/></label><label>Description<textarea className="cn-textarea" value={form.description} onChange={e=>setForm({...form,description:e.target.value})}/></label><label>Project URL<input value={form.url} onChange={e=>setForm({...form,url:e.target.value})}/></label><label>Skills (comma separated)<input value={form.skills} onChange={e=>setForm({...form,skills:e.target.value})}/></label><button className="cn-primary" onClick={()=>act(async()=>{await api('/api/portfolio',json('POST',{...form,skills:form.skills.split(',').map(x=>x.trim()).filter(Boolean)}));setForm({title:'',description:'',url:'',skills:''});refresh()})}>Save project</button></section><section className="cn-card"><h3>My portfolio</h3>{data.map(p=><article className="cn-post" key={p.id}><b>{p.title}</b><p>{p.description}</p><div className="cn-tags">{(p.skills||[]).map(s=><span key={s}>{s}</span>)}</div>{p.url&&<p><a href={p.url} target="_blank" rel="noreferrer">Open project ↗</a></p>}<button onClick={()=>act(async()=>{await api(`/api/portfolio/${p.id}`,{method:'DELETE'});refresh()})}>Remove project</button></article>)}</section></div>
+}
+
+export function Courses({data,act,refresh}){
+ const [q,setQ]=useState('')
+ return <section className="cn-card"><h3>Course recommendations</h3><p>Suggested resources are matched against your profile skills. Course sites open separately.</p><div className="cn-toolbar"><input value={q} onChange={e=>setQ(e.target.value)} placeholder="Filter by course or skill"/><button onClick={()=>act(refresh)}>Refresh</button></div><div className="cn-grid cn-course-grid">{data.filter(c=>!q||`${c.title} ${c.platform} ${c.skills.join(' ')}`.toLowerCase().includes(q.toLowerCase())).map(c=><article className="cn-card" key={c.id}><small>{c.platform} · {c.level}</small><h3>{c.title}</h3><div className="cn-tags">{c.skills.map(s=><span key={s}>{s}</span>)}</div><p>{c.recommended?'Recommended for your profile':`${c.match_score} profile skill matches`}</p><a href={c.url} target="_blank" rel="noreferrer">Explore course ↗</a></article>)}</div></section>
+}
+
+export function Notifications({data,act,refresh}){
+ return <section className="cn-card"><h3>Notifications</h3><button onClick={()=>act(async()=>{await api('/api/notifications/read-all',{method:'POST'});refresh()})}>Mark all as read</button>{data.map(n=><div className="cn-row" key={n.id}><div><b>{n.title}</b><small>{n.body} · {new Date(n.created_at).toLocaleString()}</small></div>{!n.read&&<button onClick={()=>act(async()=>{await api(`/api/notifications/${n.id}`,json('PATCH',{read:true}));refresh()})}>Mark read</button>}</div>)}</section>
+}
+
+export function Feedback({act,flash}){
+ const [text,setText]=useState(''),[category,setCategory]=useState('General')
+ return <section className="cn-card"><h3>Send product feedback</h3><p>Report an issue or suggest an improvement for Career Navigator.</p><label>Category<select value={category} onChange={e=>setCategory(e.target.value)}>{['General','Feature request','Bug report','Accessibility'].map(x=><option key={x}>{x}</option>)}</select></label><textarea className="cn-textarea" value={text} onChange={e=>setText(e.target.value)} placeholder="Describe your feedback…"/><button className="cn-primary" onClick={()=>act(async()=>{await api('/api/feedback',json('POST',{category,text}));setText('');flash('Feedback sent to the admin team')})}>Submit feedback</button></section>
+}
+
+export function AdminFeedback({data,act,refresh}){
+ return <section className="cn-card"><h3>User feedback</h3>{data.map(f=><div className="cn-row" key={f.id}><div><b>{f.category} · {f.name}</b><small>{f.text} · {new Date(f.created_at).toLocaleString()}</small></div><select value={f.status} onChange={e=>act(async()=>{await api(`/api/admin/feedback/${f.id}`,json('PATCH',{status:e.target.value}));refresh()})}>{['new','reviewing','resolved','declined'].map(s=><option key={s}>{s}</option>)}</select></div>)}</section>
+}
+
+export function InterviewPractice({act}){
+ const [role,setRole]=useState('GIS field assistant'),[question,setQuestion]=useState(null),[answer,setAnswer]=useState(''),[feedback,setFeedback]=useState(null)
+ return <section className="cn-card"><h3>Mock interview practice</h3><label>Target role<input value={role} onChange={e=>setRole(e.target.value)}/></label><button onClick={()=>act(async()=>{setQuestion(await api('/api/interview',json('POST',{role})));setAnswer('');setFeedback(null)})}>{question?'Ask another question':'Start practice'}</button>{question&&<><p><b>{question.question}</b></p><small>Tips: {question.tips.join(' ')}</small><textarea className="cn-textarea" value={answer} onChange={e=>setAnswer(e.target.value)} placeholder="Write your answer using situation, action and result…"/><button onClick={()=>act(async()=>setFeedback(await api('/api/interview/feedback',json('POST',{role,answer}))))}>Get answer feedback</button></>}{feedback&&<div className="cn-result"><b>Practice score: {feedback.score}/100</b><p>{feedback.strengths.join(' ')}</p><p>{feedback.suggestions.join(' ')}</p><small>{feedback.note}</small></div>}</section>
+}

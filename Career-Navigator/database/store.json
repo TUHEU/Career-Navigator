@@ -1,0 +1,603 @@
+{
+  "jobs": [
+    {
+      "id": "job-1",
+      "title": "Junior GIS & Farm Data Agent",
+      "company": "GreenFields Cooperative",
+      "team": "Team 3 Ã‚Â· The farm register",
+      "location": "Bafoussam, West Region",
+      "type": "Full-time",
+      "salary": 145000,
+      "posted": "2 days ago",
+      "skills": [
+        "GIS",
+        "Data collection",
+        "Excel"
+      ],
+      "description": "Visit partner farms, verify field records and help keep the cooperative's farm register accurate.",
+      "featured": true
+    },
+    {
+      "id": "job-2",
+      "title": "Drone Image Reader",
+      "company": "EarthWatch Cameroon",
+      "team": "Team 1 Ã‚Â· Gold from the sky",
+      "location": "Bertoua, East Region",
+      "type": "Field contract",
+      "salary": 180000,
+      "posted": "4 days ago",
+      "skills": [
+        "Remote sensing",
+        "QGIS",
+        "Image analysis"
+      ],
+      "description": "Review drone and satellite images to map land change and support restoration crews.",
+      "featured": false
+    },
+    {
+      "id": "job-3",
+      "title": "Buying Point Record Agent",
+      "company": "Mboa Trace Cooperative",
+      "team": "Team 2 Ã‚Â· The trusted record",
+      "location": "Batouri, East Region",
+      "type": "Full-time",
+      "salary": 110000,
+      "posted": "1 week ago",
+      "skills": [
+        "Record keeping",
+        "Digital literacy",
+        "French"
+      ],
+      "description": "Record gold and cocoa lots and help producers understand prices at each step.",
+      "featured": false
+    },
+    {
+      "id": "job-4",
+      "title": "Water Quality Field Assistant",
+      "company": "RiverWatch Initiative",
+      "team": "Team 1 Ã‚Â· Gold from the sky",
+      "location": "Bertoua, East Region",
+      "type": "Part-time",
+      "salary": 85000,
+      "posted": "1 week ago",
+      "skills": [
+        "Water sampling",
+        "Data collection",
+        "Safety"
+      ],
+      "description": "Collect simple water readings above and below a pilot site and document results.",
+      "featured": false
+    },
+    {
+      "id": "job-5",
+      "title": "Junior Energy & Operations Analyst",
+      "company": "CocoaWorks Cameroon",
+      "team": "Team 4 Ã‚Â· Jobs & energy",
+      "location": "YaoundÃƒÂ©, Centre Region",
+      "type": "Full-time",
+      "salary": 220000,
+      "posted": "2 weeks ago",
+      "skills": [
+        "Excel",
+        "Energy systems",
+        "Reporting"
+      ],
+      "description": "Help cooperatives compare energy use and cost per bag during cocoa drying.",
+      "featured": true
+    }
+  ],
+  "candidates": [
+    {
+      "id": "cand-1",
+      "name": "Amina T.",
+      "role": "Junior GIS & Farm Data Agent",
+      "location": "Bafoussam",
+      "years": 2,
+      "education": "BSc Geography",
+      "skills": [
+        "GIS",
+        "QGIS",
+        "Data collection",
+        "Excel",
+        "Reporting"
+      ],
+      "languages": [
+        "French",
+        "English"
+      ],
+      "avatar": "AT"
+    },
+    {
+      "id": "cand-2",
+      "name": "Samuel N.",
+      "role": "Junior GIS & Farm Data Agent",
+      "location": "YaoundÃƒÂ©",
+      "years": 1,
+      "education": "BSc Agriculture",
+      "skills": [
+        "Data collection",
+        "Excel",
+        "GPS",
+        "Field surveys"
+      ],
+      "languages": [
+        "French",
+        "English"
+      ],
+      "avatar": "SN"
+    },
+    {
+      "id": "cand-3",
+      "name": "Esther M.",
+      "role": "Drone Image Reader",
+      "location": "Bertoua",
+      "years": 3,
+      "education": "MSc Remote Sensing",
+      "skills": [
+        "Remote sensing",
+        "QGIS",
+        "Image analysis",
+        "Python"
+      ],
+      "languages": [
+        "French",
+        "English"
+      ],
+      "avatar": "EM"
+    }
+  ],
+  "placements": [
+    {
+      "id": "pl-demo-1",
+      "jobTitle": "Field Data Assistant",
+      "team": "Team 3 Ã‚Â· The farm register",
+      "place": "Bafoussam pilot site",
+      "startDate": "2026-12-01",
+      "people": 2,
+      "monthlyPay": 85000,
+      "consent": true,
+      "consentName": "Demo participant Ã‚Â· fictional",
+      "consentDate": "2026-11-28",
+      "demo": true
+    },
+    {
+      "id": "pl-demo-2",
+      "jobTitle": "Buying Point Record Agent",
+      "team": "Team 2 Ã‚Â· The trusted record",
+      "place": "Batouri pilot site",
+      "startDate": "2026-12-08",
+      "people": 1,
+      "monthlyPay": 110000,
+      "consent": true,
+      "consentName": "Demo participant Ã‚Â· fictional",
+      "consentDate": "2026-12-02",
+      "demo": true
+    },
+    {
+      "id": "pl-demo-3",
+      "jobTitle": "Drone Image Reader",
+      "team": "Team 1 Ã‚Â· Gold from the sky",
+      "place": "Bertoua pilot site",
+      "startDate": "2026-12-10",
+      "people": 1,
+      "monthlyPay": 180000,
+      "consent": true,
+      "consentName": "Demo participant Ã‚Â· fictional",
+      "consentDate": "2026-12-04",
+      "demo": true
+    }
+  ],
+  "applications": [],
+  "posts": [
+    {
+      "id": "post-1",
+      "name": "Grace F.",
+      "role": "GIS Analyst Ã‚Â· YaoundÃƒÂ©",
+      "time": "2h ago",
+      "text": "Just finished mapping my first community water point in QGIS. A small step, but local data can make a real difference. Ã°Å¸Å’Â±",
+      "likes": 18
+    },
+    {
+      "id": "post-2",
+      "name": "Patrick E.",
+      "role": "Career mentor Ã‚Â· Douala",
+      "time": "5h ago",
+      "text": "Your first field role is a classroom. Keep a simple log of what you learn each day. It becomes a stronger CV than you think.",
+      "likes": 12
+    }
+  ],
+  "mentors": [
+    {
+      "id": "mentor-1",
+      "name": "Dr. Mireille Nkomo",
+      "role": "GIS & Remote Sensing Lead",
+      "company": "GeoCam Labs",
+      "location": "YaoundÃƒÂ©",
+      "focus": [
+        "GIS",
+        "Remote sensing",
+        "Early career"
+      ],
+      "rating": "4.9",
+      "avatar": "MN"
+    },
+    {
+      "id": "mentor-2",
+      "name": "Jean-Paul Tchana",
+      "role": "Agribusiness Operations Manager",
+      "company": "AgriLink Cameroon",
+      "location": "Bafoussam",
+      "focus": [
+        "Agriculture",
+        "Field operations",
+        "Leadership"
+      ],
+      "rating": "4.8",
+      "avatar": "JT"
+    },
+    {
+      "id": "mentor-3",
+      "name": "Nadine Ebong",
+      "role": "Renewable Energy Engineer",
+      "company": "SunGrid Africa",
+      "location": "Douala",
+      "focus": [
+        "Energy",
+        "Data analysis",
+        "Interview prep"
+      ],
+      "rating": "5.0",
+      "avatar": "NE"
+    }
+  ],
+  "activity": [
+    {
+      "label": "Profile completed",
+      "detail": "Add your skills and experience to improve your matches.",
+      "time": "Today"
+    },
+    {
+      "label": "New field jobs nearby",
+      "detail": "3 opportunities match your interests in the East Region.",
+      "time": "Yesterday"
+    },
+    {
+      "label": "Learning path ready",
+      "detail": "Your GIS foundations plan is ready to explore.",
+      "time": "Dec 14"
+    }
+  ],
+  "mentor_requests": [],
+  "messages": [
+    {
+      "id": "msg-demo-1",
+      "thread": "mentor-1",
+      "sender": "Dr. Mireille Nkomo",
+      "text": "Welcome, Amina! What kind of GIS work are you most excited to explore?",
+      "time": "Today Ã‚Â· 09:40",
+      "mine": false
+    }
+  ],
+  "comments": [],
+  "audit_log": [
+    {
+      "action": "Account verified",
+      "actor": "verify.3fa4f0438e164e1bb7e10ba079ecfeb0@example.test",
+      "time": "2026-12-17"
+    }
+  ],
+  "profile": {
+    "name": "Amina T.",
+    "email": "amina.demo@example.com",
+    "location": "Bafoussam, Cameroon",
+    "headline": "Early career GIS & field data professional",
+    "about": "Interested in using local data to support stronger communities.",
+    "skills": [
+      "GIS",
+      "QGIS",
+      "Data collection",
+      "Excel"
+    ],
+    "education": "BSc Geography",
+    "experience": "Field Data Volunteer Ã‚Â· GreenFields Cooperative",
+    "role": "job seeker"
+  },
+  "users": [
+    {
+      "id": "f16e25dc-6353-486d-86b5-36464cbbf96f",
+      "name": "Amina T.",
+      "email": "amina.demo@career.navigator",
+      "role": "job seeker",
+      "password_hash": "scrypt$5114731de3e2aadc61823cf989f208fe$487130325fe9032a9dab78305a94e22862e16aa8396ef93e020817a713495fabfd25cb41e4776c94bbc6723ca755bfcfbd0ca40c043355af5ec5b67a1f37501b",
+      "verified": true,
+      "status": "active",
+      "demo": true,
+      "profile": {
+        "name": "Amina T.",
+        "email": "amina.demo@career.navigator",
+        "location": "Bafoussam, Cameroon",
+        "headline": "Early career GIS & field data professional",
+        "about": "Interested in using local data to support stronger communities.",
+        "skills": [
+          "GIS",
+          "QGIS",
+          "Data collection",
+          "Excel"
+        ],
+        "education": "BSc Geography",
+        "experience": "Field Data Volunteer Ã‚Â· GreenFields Cooperative",
+        "role": "job seeker",
+        "department": "Agriculture",
+        "personal_phone": "",
+        "home_address": "",
+        "profile_picture": "",
+        "company": "",
+        "company_phone": "",
+        "employee_id": "",
+        "title": "",
+        "projects": []
+      },
+      "preferences": {
+        "language": "English",
+        "email_notifications": true,
+        "sms_notifications": false,
+        "push_notifications": true
+      },
+      "created_at": "2026-12-17T16:10:55.718322+00:00",
+      "last_login_at": "2026-12-17T16:43:23.544441+00:00",
+      "verification_code": null,
+      "reset_code": null
+    },
+    {
+      "id": "ebc0c925-9d0c-4942-8603-4f0ab1eebdb9",
+      "name": "Recruiter Demo",
+      "email": "recruiter.demo@career.navigator",
+      "role": "recruiter",
+      "password_hash": "scrypt$694a4fde7de19d4dbe815110f3b69e09$7c399dbb08a3cc1bba0b0651a002b0478247353890a5add84b9eeacc35bba05866faaed585279e1a31ea7796558ec38455b4a37e0b1071d22249a56b9e94802b",
+      "verified": true,
+      "status": "active",
+      "demo": true,
+      "profile": {
+        "name": "Recruiter Demo",
+        "email": "recruiter.demo@career.navigator",
+        "location": "Bafoussam, Cameroon",
+        "headline": "Recruitment and talent team",
+        "about": "Interested in using local data to support stronger communities.",
+        "skills": [],
+        "education": "BSc Geography",
+        "experience": "Field Data Volunteer Ã‚Â· GreenFields Cooperative",
+        "role": "recruiter",
+        "department": "Human resources (RH)",
+        "personal_phone": "",
+        "home_address": "",
+        "profile_picture": "",
+        "company": "",
+        "company_phone": "",
+        "employee_id": "",
+        "title": ""
+      },
+      "preferences": {
+        "language": "English",
+        "email_notifications": true,
+        "sms_notifications": false,
+        "push_notifications": true
+      },
+      "created_at": "2026-12-17T16:10:55.764834+00:00",
+      "last_login_at": "2026-12-17T16:28:42.941524+00:00",
+      "verification_code": null,
+      "reset_code": null
+    },
+    {
+      "id": "c44f4921-3912-42fd-8bd4-c488b5d7c82b",
+      "name": "Mireille Nkomo",
+      "email": "mentor.demo@career.navigator",
+      "role": "mentor",
+      "password_hash": "scrypt$3152fc32225e0155b658330949d0a213$2c8d3b4bfb739239f5b79d3a20e92122d4bd96466b11715a8f320d9d3f2d716b907bff124a03748144c5152631bee90be38694675f2763038116da1657d8c93c",
+      "verified": true,
+      "status": "active",
+      "demo": true,
+      "profile": {
+        "name": "Mireille Nkomo",
+        "email": "mentor.demo@career.navigator",
+        "location": "Bafoussam, Cameroon",
+        "headline": "Career mentor",
+        "about": "Interested in using local data to support stronger communities.",
+        "skills": [
+          "GIS",
+          "QGIS",
+          "Data collection",
+          "Excel"
+        ],
+        "education": "BSc Geography",
+        "experience": "Field Data Volunteer Ã‚Â· GreenFields Cooperative",
+        "role": "mentor",
+        "department": "Development",
+        "personal_phone": "",
+        "home_address": "",
+        "profile_picture": "",
+        "company": "",
+        "company_phone": "",
+        "employee_id": "",
+        "title": ""
+      },
+      "preferences": {
+        "language": "English",
+        "email_notifications": true,
+        "sms_notifications": false,
+        "push_notifications": true
+      },
+      "created_at": "2026-12-17T16:10:55.813097+00:00",
+      "last_login_at": null,
+      "verification_code": null,
+      "reset_code": null
+    },
+    {
+      "id": "b32ab8cc-86a0-4c72-a9aa-7b5ce33a2c15",
+      "name": "Admin Demo",
+      "email": "admin.demo@career.navigator",
+      "role": "administrator",
+      "password_hash": "scrypt$67f7baccdaedb324a6f2feb11531237f$ddaacc6259255223efc6cf8e7493b9ab0be79923acfe6ed6776614d42c37f1cec52046efa36e57c5df3bec0aaeb6bba33a18c4fde8ed78375f75257dd42c23db",
+      "verified": true,
+      "status": "active",
+      "demo": true,
+      "profile": {
+        "name": "Admin Demo",
+        "email": "admin.demo@career.navigator",
+        "location": "Bafoussam, Cameroon",
+        "headline": "Platform administrator",
+        "about": "Interested in using local data to support stronger communities.",
+        "skills": [],
+        "education": "BSc Geography",
+        "experience": "Field Data Volunteer Ã‚Â· GreenFields Cooperative",
+        "role": "administrator",
+        "department": "Management",
+        "personal_phone": "",
+        "home_address": "",
+        "profile_picture": "",
+        "company": "",
+        "company_phone": "",
+        "employee_id": "",
+        "title": ""
+      },
+      "preferences": {
+        "language": "English",
+        "email_notifications": true,
+        "sms_notifications": false,
+        "push_notifications": true
+      },
+      "created_at": "2026-12-17T16:10:55.856318+00:00",
+      "last_login_at": "2026-12-17T16:39:15.163786+00:00",
+      "verification_code": null,
+      "reset_code": null
+    }
+  ],
+  "auth_sessions": [
+    {
+      "id": "7e6a6b72-e868-443e-9720-46ae9cfc0e7e",
+      "user_id": "b32ab8cc-86a0-4c72-a9aa-7b5ce33a2c15",
+      "token_hash": "d98fa5895f7a5c9e8933731c5db674e86fe32cb4c1273f2643600cb33e32c4a1",
+      "created_at": "2026-12-17T16:10:55.860938+00:00",
+      "expires_at": "2026-12-31T16:10:55.860938+00:00"
+    },
+    {
+      "id": "3e207fd2-2d48-4763-9a15-56904fb964ab",
+      "user_id": "b32ab8cc-86a0-4c72-a9aa-7b5ce33a2c15",
+      "token_hash": "171fec72e4f80c948b933a9e01fb76976d385685e0e252ca779e449d875eac93",
+      "created_at": "2026-12-17T16:11:30.073623+00:00",
+      "expires_at": "2026-12-31T16:11:30.073623+00:00"
+    },
+    {
+      "id": "a2bc7e29-3b7c-4f4e-859d-20284b452ef8",
+      "user_id": "b32ab8cc-86a0-4c72-a9aa-7b5ce33a2c15",
+      "token_hash": "390bf5e2cab110d787eaab6e1d39a4e115eda08585b641d8dee704a4f412c113",
+      "created_at": "2026-12-17T16:17:02.137717+00:00",
+      "expires_at": "2026-12-31T16:17:02.137717+00:00"
+    },
+    {
+      "id": "78c6707e-612f-4e80-bb33-1dd804a12d95",
+      "user_id": "b32ab8cc-86a0-4c72-a9aa-7b5ce33a2c15",
+      "token_hash": "49b19c720a0ede4099030b32835f7f7b685b72d477dab448243b77518a04f95d",
+      "created_at": "2026-12-17T16:17:13.058096+00:00",
+      "expires_at": "2026-12-31T16:17:13.058096+00:00"
+    },
+    {
+      "id": "bd17b2a7-e7d4-463f-bcc3-715470b9cb08",
+      "user_id": "b32ab8cc-86a0-4c72-a9aa-7b5ce33a2c15",
+      "token_hash": "d5f0ab55d272007acc93512ce6fe4c37e31bb6c3cb08e3e676145e99e5c66e3d",
+      "created_at": "2026-12-17T16:20:26.926671+00:00",
+      "expires_at": "2026-12-31T16:20:26.926671+00:00"
+    },
+    {
+      "id": "5c746e51-2aa0-4be4-a875-f16faeadb84d",
+      "user_id": "ebc0c925-9d0c-4942-8603-4f0ab1eebdb9",
+      "token_hash": "4d873e8b4a0a7927c5514faeeef0c462dd6c2e695f02806067acb2e2aaf7a4e0",
+      "created_at": "2026-12-17T16:22:34.981871+00:00",
+      "expires_at": "2026-12-31T16:22:34.981871+00:00"
+    },
+    {
+      "id": "71b7b40d-f7c3-44c0-a5eb-9e36e06c43d0",
+      "user_id": "ebc0c925-9d0c-4942-8603-4f0ab1eebdb9",
+      "token_hash": "e3a9779385e5178a1ae5a8fc6d5060c02916413b2fb6b1810017e222bfd9699e",
+      "created_at": "2026-12-17T16:23:06.737539+00:00",
+      "expires_at": "2026-12-31T16:23:06.737539+00:00"
+    },
+    {
+      "id": "31b3ab8c-6c86-41df-b42c-ae23d9067600",
+      "user_id": "ebc0c925-9d0c-4942-8603-4f0ab1eebdb9",
+      "token_hash": "8037c0823f4deac86050e04202e735ad52eff2f6bf67f327c52fd285acaace49",
+      "created_at": "2026-12-17T16:23:53.576700+00:00",
+      "expires_at": "2026-12-31T16:23:53.576700+00:00"
+    },
+    {
+      "id": "d8d5cbd4-52e6-4db9-8b64-1cd336cf1c62",
+      "user_id": "f16e25dc-6353-486d-86b5-36464cbbf96f",
+      "token_hash": "bfae1a203a925756e7d1e320560d1cafda0dab6640b1be70fca51bedb51b402c",
+      "created_at": "2026-12-17T16:26:56.273842+00:00",
+      "expires_at": "2026-12-31T16:26:56.273842+00:00"
+    },
+    {
+      "id": "82854e0f-aef6-4005-a8a3-2a656a34f960",
+      "user_id": "ebc0c925-9d0c-4942-8603-4f0ab1eebdb9",
+      "token_hash": "83ae41dff614d18167c6bcbb058c6419bedf06052ab5339019de2180c74845ca",
+      "created_at": "2026-12-17T16:26:56.291897+00:00",
+      "expires_at": "2026-12-31T16:26:56.291897+00:00"
+    },
+    {
+      "id": "c774b801-a999-4d20-8da1-5d0bbf9bca35",
+      "user_id": "ebc0c925-9d0c-4942-8603-4f0ab1eebdb9",
+      "token_hash": "ee9cff4d649f2c23e595a5ff601e69de9a6d63418bb238a43f0cd0b594aaec44",
+      "created_at": "2026-12-17T16:28:42.941524+00:00",
+      "expires_at": "2026-12-31T16:28:42.941524+00:00"
+    },
+    {
+      "id": "32995c96-0175-4880-a2be-c855c7c02b52",
+      "user_id": "f16e25dc-6353-486d-86b5-36464cbbf96f",
+      "token_hash": "fbc900fb79c4ce487b9a7a040a5fa999c30af675f968b1d34b067b30eeb89c06",
+      "created_at": "2026-12-17T16:38:54.074310+00:00",
+      "expires_at": "2026-12-31T16:38:54.074310+00:00"
+    },
+    {
+      "id": "122b8dab-7143-45a7-934f-a5152b4c78ae",
+      "user_id": "f16e25dc-6353-486d-86b5-36464cbbf96f",
+      "token_hash": "1a1f567d48195a1675dcf2a7228faeeab6de418bde678bf75c249395bcd099ae",
+      "created_at": "2026-12-17T16:39:15.051534+00:00",
+      "expires_at": "2026-12-31T16:39:15.051534+00:00"
+    },
+    {
+      "id": "761c74e0-f454-438e-b51e-d537583922a7",
+      "user_id": "b32ab8cc-86a0-4c72-a9aa-7b5ce33a2c15",
+      "token_hash": "52a9b9e5040ce12e6568c9ae398555fcac7d78634a84b4ae9707830ffe68ef06",
+      "created_at": "2026-12-17T16:39:15.163786+00:00",
+      "expires_at": "2026-12-31T16:39:15.163786+00:00"
+    },
+    {
+      "id": "cc33ab8a-9b31-4b50-83ac-a834ee4fc261",
+      "user_id": "f16e25dc-6353-486d-86b5-36464cbbf96f",
+      "token_hash": "cd5848e16effdb369aded8d2b3c77406585f98d950dc56fe03e09b6d69cb9fa6",
+      "created_at": "2026-12-17T16:42:58.675804+00:00",
+      "expires_at": "2026-12-31T16:42:58.675804+00:00"
+    },
+    {
+      "id": "a21b3617-c504-40fa-a75a-5b53d42ff75d",
+      "user_id": "f16e25dc-6353-486d-86b5-36464cbbf96f",
+      "token_hash": "8890b346a3696b4b365a0d3233ecc3c8fa3f91bc3ed59bbbafa41cc5cc7bc533",
+      "created_at": "2026-12-17T16:43:23.544441+00:00",
+      "expires_at": "2026-12-31T16:43:23.544441+00:00"
+    }
+  ],
+  "threads": [
+    {
+      "id": "mentor-1",
+      "member_ids": [],
+      "members": [
+        "Amina T.",
+        "Dr. Mireille Nkomo"
+      ],
+      "kind": "mentor"
+    }
+  ],
+  "notifications": [],
+  "resumes": [],
+  "feedback": [],
+  "saved_jobs": []
+}
