@@ -344,7 +344,7 @@
         "push_notifications": true
       },
       "created_at": "2026-12-17T16:10:55.718322+00:00",
-      "last_login_at": "2026-12-17T16:43:23.544441+00:00",
+      "last_login_at": "2026-12-17T17:07:40.773723+00:00",
       "verification_code": null,
       "reset_code": null
     },
@@ -466,7 +466,46 @@
         "push_notifications": true
       },
       "created_at": "2026-12-17T16:10:55.856318+00:00",
-      "last_login_at": "2026-12-17T16:39:15.163786+00:00",
+      "last_login_at": "2026-12-17T17:05:49.761077+00:00",
+      "verification_code": null,
+      "reset_code": null
+    },
+    {
+      "id": "1ecabb5e-6246-41fe-9756-7eaf851c11fe",
+      "name": "Platform Administrator",
+      "email": "nadaljunior999@gmail.com",
+      "role": "administrator",
+      "password_hash": "scrypt$b5273bcf8a034c11f49cc2a872c39e2e$13ce50de541136219bde94366935926004309766f752ea7880ec2d6bb84a8439905e77db49f81ad36175ea13685938b476f5d40d520d4564cab354441393a850",
+      "verified": true,
+      "status": "active",
+      "demo": false,
+      "profile": {
+        "name": "Platform Administrator",
+        "email": "nadaljunior999@gmail.com",
+        "location": "Bafoussam, Cameroon",
+        "headline": "Platform administrator",
+        "about": "Interested in using local data to support stronger communities.",
+        "skills": [],
+        "education": "BSc Geography",
+        "experience": "Field Data Volunteer · GreenFields Cooperative",
+        "role": "administrator",
+        "department": "Management",
+        "personal_phone": "",
+        "home_address": "",
+        "profile_picture": "",
+        "company": "",
+        "company_phone": "",
+        "employee_id": "",
+        "title": ""
+      },
+      "preferences": {
+        "language": "English",
+        "email_notifications": true,
+        "sms_notifications": false,
+        "push_notifications": true
+      },
+      "created_at": "2026-12-17T16:57:45.391692+00:00",
+      "last_login_at": "2026-12-17T16:59:33.038859+00:00",
       "verification_code": null,
       "reset_code": null
     }
@@ -583,6 +622,41 @@
       "token_hash": "8890b346a3696b4b365a0d3233ecc3c8fa3f91bc3ed59bbbafa41cc5cc7bc533",
       "created_at": "2026-12-17T16:43:23.544441+00:00",
       "expires_at": "2026-12-31T16:43:23.544441+00:00"
+    },
+    {
+      "id": "f2debe38-7792-4ca7-be3f-17ad8fc3438d",
+      "user_id": "1ecabb5e-6246-41fe-9756-7eaf851c11fe",
+      "token_hash": "2a30525125a38f55577c083ea39bc146080cdb409049db9b9a4943db5efd6ae2",
+      "created_at": "2026-12-17T16:57:45.437679+00:00",
+      "expires_at": "2026-12-31T16:57:45.437679+00:00"
+    },
+    {
+      "id": "4ed3817a-fda5-4efd-830f-27ef55c91511",
+      "user_id": "1ecabb5e-6246-41fe-9756-7eaf851c11fe",
+      "token_hash": "7ee03b220b326b20e754205431e645175c3fb7fbc877d4d82a6bff93d37e2c3e",
+      "created_at": "2026-12-17T16:58:54.259580+00:00",
+      "expires_at": "2026-12-31T16:58:54.259580+00:00"
+    },
+    {
+      "id": "f5478490-b275-4913-b97f-db4593e42fbe",
+      "user_id": "1ecabb5e-6246-41fe-9756-7eaf851c11fe",
+      "token_hash": "d76552d002d9619a1218e86fd3cd17a827c9ccbafd068a5731479c56b61c61c6",
+      "created_at": "2026-12-17T16:59:13.566452+00:00",
+      "expires_at": "2026-12-31T16:59:13.566452+00:00"
+    },
+    {
+      "id": "741bbf22-0642-4684-84d1-89a2293b145f",
+      "user_id": "1ecabb5e-6246-41fe-9756-7eaf851c11fe",
+      "token_hash": "f7c8f1fffab3927d5c11ef4747285e7fc35daf590b61bfeb4c8508b0326abd84",
+      "created_at": "2026-12-17T16:59:33.038859+00:00",
+      "expires_at": "2026-12-31T16:59:33.038859+00:00"
+    },
+    {
+      "id": "0f9cbddc-8d87-48db-a982-b5a6a9494665",
+      "user_id": "f16e25dc-6353-486d-86b5-36464cbbf96f",
+      "token_hash": "1781e9c56a784fda29b1aed17e00eb384dc7114b23c4b7978874f574eb7161f0",
+      "created_at": "2026-12-17T17:07:40.773723+00:00",
+      "expires_at": "2026-12-31T17:07:40.773723+00:00"
     }
   ],
   "threads": [

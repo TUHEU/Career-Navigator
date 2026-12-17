@@ -8,7 +8,11 @@ def env(name, default=""):
 
 class Settings:
     def __init__(self):
-        self.provider = env("LLM_PROVIDER", "auto").lower()          # auto | anthropic | ollama | offline
+        self.provider = env("LLM_PROVIDER", "auto").lower()          # auto | openrouter | anthropic | ollama | offline
+        self.openrouter_key = env("OPENROUTER_API_KEY")
+        self.openrouter_url = env("OPENROUTER_BASE_URL", "https://openrouter.ai/api/v1").rstrip("/")
+        self.openrouter_model = env("OPENROUTER_MODEL", "openrouter/auto")
+        self.openrouter_referer = env("PUBLIC_APP_URL", "http://127.0.0.1:8000")
         self.anthropic_key = env("ANTHROPIC_API_KEY")
         self.anthropic_url = env("ANTHROPIC_BASE_URL", "https://api.anthropic.com").rstrip("/")
         self.anthropic_model = env("ANTHROPIC_MODEL", "claude-sonnet-5-5")

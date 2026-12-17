@@ -24,11 +24,11 @@ Use **Explore with a demo account** on the sign-in page to enter as a job seeker
 - Mentor discovery and requests, accepted request conversations, in-app notifications, product feedback, community posts, comments and admin moderation.
 - Cameroon travel routes and itinerary storage, symptom guidance and facility navigation, service queue recommendations, and model status views.
 
-## Email and AI configuration
+## AI and account configuration
 
-Copy `.env.example` to `.env`. Fill `SMTP_HOST`, `SMTP_PORT`, `SMTP_USERNAME`, `SMTP_PASSWORD`, and `SMTP_FROM` to send verification and password reset emails. Port 587 uses STARTTLS by default; port 465 uses SSL. Without SMTP, development mode shows a one time code/token in the interface. Production mode requires configured email delivery.
+Set `OPENROUTER_API_KEY` in the local `.env` to use OpenRouter. The key stays on the backend. Change `OPENROUTER_MODEL` there to select another OpenRouter model. If the provider is unavailable or rejects a request, the assistant falls back to its offline model.
 
-The assistant runs with its offline model when no LLM key is supplied. Optional provider keys can be set in `.env`.
+Account verification and password reset use development preview codes/tokens when SMTP is not configured. Live SMTP is intentionally not enabled in this prototype.
 
 ## Prototype notes
 

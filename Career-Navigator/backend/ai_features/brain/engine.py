@@ -9,6 +9,7 @@ import uuid
 
 from .config import Settings
 from .providers.anthropic import AnthropicProvider
+from .providers.openrouter import OpenRouterProvider
 from .providers.base import ProviderError
 from .providers.ollama import OllamaProvider
 from .sessions import SessionStore
@@ -49,6 +50,7 @@ class Engine:
         self.tools = ToolRunner(services)
         self.store = store or SessionStore(cfg.redis_url, cfg.session_ttl, cfg.max_history)
         self.anthropic = AnthropicProvider(cfg) if cfg.anthropic_key else None
+        self.openrouter = OpenRouterProvider(cfg) if cfg.openrouter_key else None
         self.ollama = OllamaProvider(cfg)
         self._providers_override = providers
         self._offline_factory = offline_factory
@@ -61,6 +63,8 @@ class Engine:
             return self._providers_override
         p = self.cfg.provider
         order = []
+        if p in ("auto", "openrouter") and self.openrouter:
+            order.append(self.openrouter)
         if p in ("auto", "anthropic") and self.anthropic:
             order.append(self.anthropic)
         if p == "ollama" or (p == "auto" and await self.ollama.available()):
