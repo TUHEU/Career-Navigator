@@ -38,7 +38,7 @@ class Services:
         out = {}
         for name, url in self.urls.items():
             try:
-                r = await self.client.get(url.rstrip("/") + "/health", timeout=3.0)
+                r = await self.client.get(url.rstrip("/") + "/health", headers=self.headers, timeout=3.0)
                 out[name] = "ok" if r.status_code == 200 else f"http {r.status_code}"
             except httpx.HTTPError:
                 out[name] = "down"
