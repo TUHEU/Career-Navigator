@@ -1,6 +1,22 @@
 {
   "jobs": [
     {
+      "id": "670073c6-c3c5-4975-8df3-902f436428dd",
+      "title": "python",
+      "company": "afreetech",
+      "team": "Employer listing",
+      "location": "Cameroon",
+      "type": "Full-time",
+      "salary": 855555,
+      "posted": "Just now",
+      "skills": [
+        "gjvjh"
+      ],
+      "description": "rydguj",
+      "featured": false,
+      "posted_by": "ebc0c925-9d0c-4942-8603-4f0ab1eebdb9"
+    },
+    {
       "id": "job-1",
       "title": "Junior GIS & Farm Data Agent",
       "company": "GreenFields Cooperative",
@@ -187,7 +203,18 @@
       "demo": true
     }
   ],
-  "applications": [],
+  "applications": [
+    {
+      "id": "06f58b88-6adf-4c70-8c3d-aa04d1e526e3",
+      "user_id": "f16e25dc-6353-486d-86b5-36464cbbf96f",
+      "job_id": "670073c6-c3c5-4975-8df3-902f436428dd",
+      "job_title": "python",
+      "candidate_name": "Amina T.",
+      "status": "Application sent",
+      "created_at": "2026-12-18",
+      "demo": true
+    }
+  ],
   "posts": [
     {
       "id": "post-1",
@@ -284,6 +311,26 @@
       "action": "Account verified",
       "actor": "verify.3fa4f0438e164e1bb7e10ba079ecfeb0@example.test",
       "time": "2026-12-17"
+    },
+    {
+      "action": "Reviewed profile Amina T.",
+      "time": "Just now",
+      "actor": "Recruiter demo"
+    },
+    {
+      "action": "Reviewed profile Amina T.",
+      "time": "Just now",
+      "actor": "Recruiter demo"
+    },
+    {
+      "action": "Reviewed profile Amina T.",
+      "time": "Just now",
+      "actor": "Recruiter demo"
+    },
+    {
+      "action": "Reviewed profile Amina T.",
+      "time": "Just now",
+      "actor": "Recruiter demo"
     }
   ],
   "profile": {
@@ -344,7 +391,7 @@
         "push_notifications": true
       },
       "created_at": "2026-12-17T16:10:55.718322+00:00",
-      "last_login_at": "2026-12-17T17:07:40.773723+00:00",
+      "last_login_at": "2026-12-18T11:01:41.139444+00:00",
       "verification_code": null,
       "reset_code": null
     },
@@ -383,7 +430,7 @@
         "push_notifications": true
       },
       "created_at": "2026-12-17T16:10:55.764834+00:00",
-      "last_login_at": "2026-12-17T17:21:55.032877+00:00",
+      "last_login_at": "2026-12-18T09:12:27.192400+00:00",
       "verification_code": null,
       "reset_code": null
     },
@@ -466,7 +513,7 @@
         "push_notifications": true
       },
       "created_at": "2026-12-17T16:10:55.856318+00:00",
-      "last_login_at": "2026-12-17T17:05:49.761077+00:00",
+      "last_login_at": "2026-12-18T09:30:34.619092+00:00",
       "verification_code": null,
       "reset_code": null
     },
@@ -664,6 +711,20 @@
       "token_hash": "7f6703ef6cc0b0c6bcf0aeb3355c35f10bdac8b769d96e25c971d2ad405ae283",
       "created_at": "2026-12-17T17:21:55.032877+00:00",
       "expires_at": "2026-12-31T17:21:55.032877+00:00"
+    },
+    {
+      "id": "6c73a986-791e-4919-b7d4-c91e35d72fa1",
+      "user_id": "ebc0c925-9d0c-4942-8603-4f0ab1eebdb9",
+      "token_hash": "2989cf5d58af329abba206625c689e86b54e3bbe3b4a9a6b8ec26427834816a6",
+      "created_at": "2026-12-18T09:12:27.192400+00:00",
+      "expires_at": "2027-01-01T09:12:27.192400+00:00"
+    },
+    {
+      "id": "b893e93f-9cd3-44e3-8c3d-6eb6f62467f4",
+      "user_id": "f16e25dc-6353-486d-86b5-36464cbbf96f",
+      "token_hash": "5ca03587748b94c39689b8ec4ca6f4dd5453ece01902bdf779bf808255700c5e",
+      "created_at": "2026-12-18T11:01:41.139444+00:00",
+      "expires_at": "2027-01-01T11:01:41.139444+00:00"
     }
   ],
   "threads": [
@@ -677,7 +738,26 @@
       "kind": "mentor"
     }
   ],
-  "notifications": [],
+  "notifications": [
+    {
+      "id": "2502184e-977b-47c6-a76d-12b9303c6899",
+      "user_id": "ebc0c925-9d0c-4942-8603-4f0ab1eebdb9",
+      "title": "New application",
+      "body": "Amina T. applied for python.",
+      "kind": "application",
+      "created_at": "2026-12-18T09:12:16.504421+00:00",
+      "read": false
+    },
+    {
+      "id": "6f8c57b6-56de-4b3b-9df0-e57471355dc9",
+      "user_id": "f16e25dc-6353-486d-86b5-36464cbbf96f",
+      "title": "Application received",
+      "body": "Your application for python has been submitted.",
+      "kind": "application",
+      "created_at": "2026-12-18T09:12:16.504421+00:00",
+      "read": false
+    }
+  ],
   "resumes": [],
   "feedback": [],
   "saved_jobs": [
