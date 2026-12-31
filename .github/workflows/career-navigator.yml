@@ -120,6 +120,5 @@ jobs:
           -o BatchMode=yes
           -o IdentitiesOnly=yes
           -o StrictHostKeyChecking=yes
-          career-navigator-deploy@38.242.246.126
-          sudo -n /usr/bin/bash /opt/career-navigator-showcase/Career-Navigator/update.sh
+          root@38.242.246.126
 

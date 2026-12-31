@@ -46,7 +46,7 @@ if [[ -f "$APP_DIR/database/store.json" ]]; then
   cp -a "$APP_DIR/database/store.json" "$STATE_DIR/store.json"
 fi
 
-git -C "$REPO_DIR" clean -fd -e Career-Navigator/.env -e Career-Navigator/update.sh -e Career-Navigator/.deployment-upstream -e Career-Navigator/database/uploads/
+git -C "$REPO_DIR" clean -fd -e Career-Navigator/.env -e Career-Navigator/venv/ -e Career-Navigator/update.sh -e Career-Navigator/.deployment-upstream -e Career-Navigator/database/uploads/
 git -C "$REPO_DIR" reset --hard "origin/$BRANCH"
 printf '%s\n' "$REMOTE_HEAD" > "$BASELINE_FILE"
 
@@ -57,6 +57,9 @@ cp -a "$STATE_DIR/store.json" "$APP_DIR/database/store.json"
 chown career-navigator:career-navigator "$APP_DIR/database" "$APP_DIR/database/store.json"
 chmod 660 "$APP_DIR/database/store.json"
 
+if [[ ! -x "$APP_DIR/venv/bin/pip" ]]; then
+  python3 -m venv "$APP_DIR/venv"
+fi
 "$APP_DIR/venv/bin/pip" install --disable-pip-version-check -r "$APP_DIR/requirements.txt"
 npm --prefix "$APP_DIR/frontend" ci --no-audit --no-fund
 npm --prefix "$APP_DIR/frontend" run build
