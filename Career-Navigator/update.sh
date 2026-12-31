@@ -17,18 +17,19 @@ if ! id career-navigator >/dev/null 2>&1; then
 fi
 
 mkdir -p "$STATE_DIR/backups"
-if [[ ! -d "$APP_DIR/.git" ]]; then
+REPO_DIR="$(git -C "$APP_DIR" rev-parse --show-toplevel 2>/dev/null || true)"
+if [[ -z "$REPO_DIR" ]]; then
   echo "This deployment snapshot has no Git metadata. Push the updated source to the configured repository before using the online updater." >&2
   exit 1
 fi
 
-git -C "$APP_DIR" fetch --prune origin "$BRANCH"
-REMOTE_HEAD="$(git -C "$APP_DIR" rev-parse "origin/$BRANCH")"
+git -C "$REPO_DIR" fetch --prune origin "$BRANCH"
+REMOTE_HEAD="$(git -C "$REPO_DIR" rev-parse "origin/$BRANCH")"
 BASELINE_FILE="$APP_DIR/.deployment-upstream"
 if [[ -f "$BASELINE_FILE" ]]; then
   BASELINE="$(cat "$BASELINE_FILE")"
 else
-  BASELINE="$(git -C "$APP_DIR" rev-parse HEAD)"
+  BASELINE="$(git -C "$REPO_DIR" rev-parse HEAD)"
 fi
 if [[ "$REMOTE_HEAD" == "$BASELINE" ]]; then
   echo "No new Career Navigator source has been published to origin/$BRANCH. The deployed folder version stays active."
@@ -45,7 +46,8 @@ if [[ -f "$APP_DIR/database/store.json" ]]; then
   cp -a "$APP_DIR/database/store.json" "$STATE_DIR/store.json"
 fi
 
-git -C "$APP_DIR" reset --hard "origin/$BRANCH"
+git -C "$REPO_DIR" clean -fd -e Career-Navigator/.env -e Career-Navigator/update.sh -e Career-Navigator/.deployment-upstream -e Career-Navigator/database/uploads/
+git -C "$REPO_DIR" reset --hard "origin/$BRANCH"
 printf '%s\n' "$REMOTE_HEAD" > "$BASELINE_FILE"
 
 if [[ ! -f "$STATE_DIR/store.json" ]]; then
