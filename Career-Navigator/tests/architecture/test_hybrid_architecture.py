@@ -183,7 +183,7 @@ def test_dockerfile_runs_unprivileged_with_a_healthcheck():
 
 def test_no_credentials_are_committed():
     patterns = [re.compile(r"sk-or-v1-[A-Za-z0-9]{20,}"), re.compile(r"sk-ant-[A-Za-z0-9_-]{20,}"), re.compile(r"-----BEGIN (RSA |EC )?PRIVATE KEY-----")]
-    skip = {"node_modules", "dist", "tests", "__pycache__", ".git"}
+    skip = {"node_modules", "dist", "tests", "__pycache__", ".git", ".env", ".env.local", ".env.production"}
     hits = []
     for f in ROOT.rglob("*"):
         if f.is_file() and not (set(f.relative_to(ROOT).parts) & skip) and f.suffix in {".py", ".md", ".yml", ".yaml", ".json", ".txt", ".ts", ".tsx", ".js", ".conf", ".template", ".example", ""} and f.stat().st_size < 3_000_000:

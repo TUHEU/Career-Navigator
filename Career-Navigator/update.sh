@@ -31,8 +31,8 @@ if [[ -f "$BASELINE_FILE" ]]; then
 else
   BASELINE="$(git -C "$REPO_DIR" rev-parse HEAD)"
 fi
-if [[ "$REMOTE_HEAD" == "$BASELINE" ]]; then
-  echo "No new Career Navigator source has been published to origin/$BRANCH. The deployed folder version stays active."
+if [[ "$REMOTE_HEAD" == "$BASELINE" ]] && systemctl is-active --quiet "$SERVICE" && curl --fail --silent http://127.0.0.1:18732/ >/dev/null; then
+  echo "Career Navigator is already up to date and healthy."
   exit 0
 fi
 
@@ -46,9 +46,8 @@ if [[ -f "$APP_DIR/database/store.json" ]]; then
   cp -a "$APP_DIR/database/store.json" "$STATE_DIR/store.json"
 fi
 
-git -C "$REPO_DIR" clean -fd -e Career-Navigator/.env -e Career-Navigator/venv/ -e Career-Navigator/update.sh -e Career-Navigator/.deployment-upstream -e Career-Navigator/database/uploads/
+git -C "$REPO_DIR" clean -fd -e 'Career-Navigator/.env' -e 'Career-Navigator/venv' -e 'Career-Navigator/venv/**' -e 'Career-Navigator/update.sh' -e 'Career-Navigator/.deployment-upstream' -e 'Career-Navigator/database/uploads/'
 git -C "$REPO_DIR" reset --hard "origin/$BRANCH"
-printf '%s\n' "$REMOTE_HEAD" > "$BASELINE_FILE"
 
 if [[ ! -f "$STATE_DIR/store.json" ]]; then
   cp -a "$APP_DIR/database/store.json" "$STATE_DIR/store.json"
@@ -78,5 +77,6 @@ if [[ "$ready" != true ]]; then
   echo "Career Navigator did not become healthy after restart." >&2
   exit 1
 fi
+printf '%s\n' "$REMOTE_HEAD" > "$BASELINE_FILE"
 trap - ERR
 echo "Career Navigator updated successfully."
