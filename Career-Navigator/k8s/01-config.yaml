@@ -1,0 +1,12 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: career-config
+  namespace: career-navigator
+data:
+  APP_ENV: "development"             # demo/jury setting: demo accounts + on-screen codes. Switch to "production" once SMTP is configured
+  ENGINE_URL: "http://engine:8001"   # in-cluster DNS name of the engine Service
+  PUBLIC_APP_URL: "https://careernavigator.example.com"
+  COOKIE_SECURE: "true"              # the Ingress terminates TLS
+  OPENROUTER_MODEL: "openrouter/auto"
+  SMTP_PORT: "587"

@@ -1,6 +1,6 @@
-from pathlib import Path
-import subprocess
-import sys
+"""Start Career Navigator: python run.py  ->  http://127.0.0.1:8000"""
+import os
+import uvicorn
 
-ROOT = Path(__file__).parent
-subprocess.run([sys.executable, "-m", "uvicorn", "backend.main:app", "--host", "127.0.0.1", "--port", "8000", "--reload"], cwd=ROOT, check=True)
+if __name__ == "__main__":
+    uvicorn.run("backend.main:app", host=os.getenv("HOST", "127.0.0.1"), port=int(os.getenv("PORT", "8000")), reload=os.getenv("RELOAD") == "1")

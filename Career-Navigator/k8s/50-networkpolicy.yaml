@@ -1,0 +1,56 @@
+# Zero-trust networking: deny everything, then allow only the flows the architecture needs.
+#   ingress controller -> web -> core -> engine      (the engine is NOT reachable from anywhere else)
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata: { name: default-deny, namespace: career-navigator }
+spec:
+  podSelector: {}
+  policyTypes: [Ingress, Egress]
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata: { name: allow-dns, namespace: career-navigator }
+spec:
+  podSelector: {}
+  policyTypes: [Egress]
+  egress:
+    - to: [{ namespaceSelector: {}, podSelector: { matchLabels: { k8s-app: kube-dns } } }]
+      ports: [{ protocol: UDP, port: 53 }, { protocol: TCP, port: 53 }]
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata: { name: web-from-ingress, namespace: career-navigator }
+spec:
+  podSelector: { matchLabels: { app: web } }
+  policyTypes: [Ingress, Egress]
+  ingress:
+    - from: [{ namespaceSelector: { matchLabels: { kubernetes.io/metadata.name: ingress-nginx } } }]
+      ports: [{ protocol: TCP, port: 80 }]
+  egress:
+    - to: [{ podSelector: { matchLabels: { app: core } } }]
+      ports: [{ protocol: TCP, port: 8000 }]
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata: { name: core-from-web, namespace: career-navigator }
+spec:
+  podSelector: { matchLabels: { app: core } }
+  policyTypes: [Ingress, Egress]
+  ingress:
+    - from: [{ podSelector: { matchLabels: { app: web } } }]
+      ports: [{ protocol: TCP, port: 8000 }]
+  egress:
+    - to: [{ podSelector: { matchLabels: { app: engine } } }]
+      ports: [{ protocol: TCP, port: 8001 }]
+    - to: [{ ipBlock: { cidr: 0.0.0.0/0 } }]        # AI provider (OpenRouter) and SMTP over the internet
+      ports: [{ protocol: TCP, port: 443 }, { protocol: TCP, port: 587 }, { protocol: TCP, port: 465 }]
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata: { name: engine-from-core, namespace: career-navigator }
+spec:
+  podSelector: { matchLabels: { app: engine } }
+  policyTypes: [Ingress]
+  ingress:
+    - from: [{ podSelector: { matchLabels: { app: core } } }]
+      ports: [{ protocol: TCP, port: 8001 }]

@@ -1,6 +1,8 @@
-frontend/node_modules/
-backend/__pycache__/
-**/__pycache__/
-*.py[cod]
-database/*.tmp
+node_modules/
+__pycache__/
+*.pyc
 .env
+database/store.json
+database/*.tmp
+database/*.corrupt.json
+.pytest_cache/

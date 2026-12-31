@@ -1,0 +1,22 @@
+# Standalone mode: one backend container (engine embedded) + the web gateway. Simplest deployment, no engine service.
+#   docker compose -f docker-compose.standalone.yml up --build      → http://localhost:8080
+name: career-navigator-standalone
+services:
+  web:
+    build: { context: ./frontend }
+    ports: ["${WEB_PORT:-8080}:80"]
+    environment: { CORE_UPSTREAM: "http://core:8000" }
+    depends_on: { core: { condition: service_healthy } }
+    restart: unless-stopped
+  core:
+    build: { context: . }
+    environment:
+      SERVICE_NAME: core-api
+      APP_ENV: ${APP_ENV:-development}
+      ENGINE_URL: ""                       # empty = the AI engine runs inside this process
+      PUBLIC_APP_URL: ${PUBLIC_APP_URL:-http://localhost:8080}
+      OPENROUTER_API_KEY: ${OPENROUTER_API_KEY:-}
+    volumes: ["career_data:/data"]
+    restart: unless-stopped
+volumes:
+  career_data:

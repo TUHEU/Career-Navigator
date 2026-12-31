@@ -1,0 +1,43 @@
+# Web: nginx serving the React app and acting as the API gateway to the core service.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: web
+  namespace: career-navigator
+  labels: { app: web, app.kubernetes.io/part-of: career-navigator }
+spec:
+  replicas: 2
+  strategy: { type: RollingUpdate, rollingUpdate: { maxUnavailable: 0, maxSurge: 1 } }
+  selector: { matchLabels: { app: web } }
+  template:
+    metadata: { labels: { app: web, tier: edge } }
+    spec:
+      containers:
+        - name: web
+          image: career-navigator/web:latest
+          imagePullPolicy: IfNotPresent
+          ports: [{ name: http, containerPort: 80 }]
+          env:
+            - { name: CORE_UPSTREAM, value: "http://core:8000" }
+          readinessProbe: { httpGet: { path: /healthz, port: http }, initialDelaySeconds: 3, periodSeconds: 8 }
+          livenessProbe: { httpGet: { path: /healthz, port: http }, initialDelaySeconds: 10, periodSeconds: 20 }
+          resources: { requests: { cpu: 25m, memory: 32Mi }, limits: { cpu: 300m, memory: 128Mi } }
+---
+apiVersion: v1
+kind: Service
+metadata: { name: web, namespace: career-navigator, labels: { app: web } }
+spec:
+  type: ClusterIP
+  selector: { app: web }
+  ports: [{ name: http, port: 80, targetPort: http }]
+---
+apiVersion: autoscaling/v2
+kind: HorizontalPodAutoscaler
+metadata: { name: web, namespace: career-navigator }
+spec:
+  scaleTargetRef: { apiVersion: apps/v1, kind: Deployment, name: web }
+  minReplicas: 2
+  maxReplicas: 6
+  metrics:
+    - type: Resource
+      resource: { name: cpu, target: { type: Utilization, averageUtilization: 70 } }

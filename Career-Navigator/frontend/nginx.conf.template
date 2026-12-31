@@ -1,0 +1,55 @@
+# API gateway + static web server for Career Navigator.
+# ${CORE_UPSTREAM} is replaced by the container environment (docker compose: http://core:8000, Kubernetes: http://core:8000).
+server_tokens off;
+gzip on;
+gzip_types text/plain text/css application/json application/javascript image/svg+xml;
+gzip_min_length 1024;
+
+server {
+  listen 80;
+  server_name _;
+  root /usr/share/nginx/html;
+  index index.html;
+  client_max_body_size 30m;   # chat media up to 25 MB
+
+  # nginx does not inherit add_header into a location that defines its own, so the shared snippet is included everywhere
+  include /etc/nginx/snippets/security-headers.conf;
+
+  location = /healthz { access_log off; default_type text/plain; return 200 "ok\n"; }
+
+  # --- WebSocket (live chat, presence, call signalling). Long read timeout because the connection stays open.
+  location = /api/ws {
+    proxy_pass ${CORE_UPSTREAM};
+    proxy_http_version 1.1;
+    proxy_set_header Upgrade $http_upgrade;
+    proxy_set_header Connection "upgrade";
+    proxy_set_header Host $host;
+    proxy_set_header X-Real-IP $remote_addr;
+    proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+    proxy_read_timeout 3600s;
+    proxy_send_timeout 3600s;
+  }
+
+  # --- API: everything under /api goes to the core service (which validates the session and calls the engine internally)
+  location /api/ {
+    proxy_pass ${CORE_UPSTREAM};
+    proxy_http_version 1.1;
+    proxy_set_header Host $host;
+    proxy_set_header X-Real-IP $remote_addr;
+    proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+    proxy_set_header X-Forwarded-Proto $http_x_forwarded_proto;
+    proxy_read_timeout 120s;
+    proxy_connect_timeout 5s;
+    proxy_next_upstream error timeout http_502 http_503;
+  }
+
+  # --- static assets: content-hashed file names, cache for a year
+  location /assets/ { include /etc/nginx/snippets/security-headers.conf; expires 1y; add_header Cache-Control "public, immutable"; try_files $uri =404; }
+  # service worker and manifest must always be revalidated
+  location = /sw.js { include /etc/nginx/snippets/security-headers.conf; add_header Cache-Control "no-cache"; try_files $uri =404; }
+  location = /manifest.json { include /etc/nginx/snippets/security-headers.conf; add_header Cache-Control "no-cache"; try_files $uri =404; }
+  location = /index.html { include /etc/nginx/snippets/security-headers.conf; add_header Cache-Control "no-cache"; }
+
+  # --- single-page app: unknown paths serve index.html
+  location / { try_files $uri $uri/ /index.html; }
+}

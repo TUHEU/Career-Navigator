@@ -1,0 +1,11 @@
+**/node_modules
+**/__pycache__
+frontend
+database/store.json
+database/trips.json
+.git
+.env
+tests
+k8s
+docs
+*.zip

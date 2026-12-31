@@ -1,0 +1,23 @@
+# Public entry point (requires an NGINX ingress controller). Replace the host; for HTTPS add cert-manager and the tls block.
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: career-navigator
+  namespace: career-navigator
+  annotations:
+    nginx.ingress.kubernetes.io/proxy-body-size: "30m"
+    nginx.ingress.kubernetes.io/proxy-read-timeout: "3600"
+    nginx.ingress.kubernetes.io/proxy-send-timeout: "3600"
+    # cert-manager.io/cluster-issuer: letsencrypt
+spec:
+  ingressClassName: nginx
+  # tls:
+  #   - hosts: [careernavigator.example.com]
+  #     secretName: career-tls
+  rules:
+    - host: careernavigator.example.com
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend: { service: { name: web, port: { number: 80 } } }

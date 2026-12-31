@@ -1,0 +1,16 @@
+# kubectl apply -k k8s/        (create the secret first — see secret.example.yaml)
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+namespace: career-navigator
+resources:
+  - 00-namespace.yaml
+  - 01-config.yaml
+  - 10-core.yaml
+  - 20-engine.yaml
+  - 30-web.yaml
+  - 40-ingress.yaml
+  - 50-networkpolicy.yaml
+# Point to your registry when you push the images, e.g.:
+# images:
+#   - { name: career-navigator/backend, newName: ghcr.io/YOU/career-navigator-backend, newTag: "1.0.0" }
+#   - { name: career-navigator/web,     newName: ghcr.io/YOU/career-navigator-web,     newTag: "1.0.0" }

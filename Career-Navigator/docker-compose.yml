@@ -1,0 +1,75 @@
+# Career Navigator — microservice stack
+#   web    : nginx gateway + React app          (published on http://localhost:8080)
+#   core   : FastAPI API — accounts, jobs, chat, CVs, admin… (owns the data volume)
+#   engine : FastAPI stateless AI/optimisation service (internal only, scalable)
+# Start:  docker compose up --build        Stop: docker compose down        Reset data: docker compose down -v
+name: career-navigator
+
+services:
+  web:
+    build: { context: ./frontend }
+    image: career-navigator/web:latest
+    ports: ["${WEB_PORT:-8080}:80"]
+    environment:
+      CORE_UPSTREAM: http://core:8000
+    depends_on:
+      core: { condition: service_healthy }
+    restart: unless-stopped
+    networks: [edge, backend]
+
+  core:
+    build: { context: . }
+    image: career-navigator/backend:latest
+    environment:
+      SERVICE_NAME: core-api
+      APP_ENV: ${APP_ENV:-development}          # "production" disables demo accounts and requires SMTP
+      ENGINE_URL: http://engine:8001
+      INTERNAL_TOKEN: ${INTERNAL_TOKEN:-change-me-internal-token}
+      PUBLIC_APP_URL: ${PUBLIC_APP_URL:-http://localhost:8080}
+      COOKIE_SECURE: ${COOKIE_SECURE:-false}
+      ADMIN_EMAIL: ${ADMIN_EMAIL:-}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:-}
+      OPENROUTER_API_KEY: ${OPENROUTER_API_KEY:-}
+      OPENROUTER_MODEL: ${OPENROUTER_MODEL:-openrouter/auto}
+      SMTP_HOST: ${SMTP_HOST:-}
+      SMTP_PORT: ${SMTP_PORT:-587}
+      SMTP_USERNAME: ${SMTP_USERNAME:-}
+      SMTP_PASSWORD: ${SMTP_PASSWORD:-}
+      SMTP_FROM: ${SMTP_FROM:-}
+      TURN_URLS: ${TURN_URLS:-}              # optional relay for calls across strict NATs (see the `turn` profile below)
+      TURN_SECRET: ${TURN_SECRET:-}
+      MAX_UPLOAD_MB: ${MAX_UPLOAD_MB:-25}
+    volumes: ["career_data:/data"]
+    depends_on:
+      engine: { condition: service_healthy }
+    restart: unless-stopped
+    networks: [backend]
+
+  engine:
+    image: career-navigator/backend:latest
+    build: { context: . }
+    command: ["uvicorn", "backend.engine_app:app", "--host", "0.0.0.0", "--port", "8001"]
+    environment:
+      SERVICE_NAME: engine
+      PORT: "8001"
+      INTERNAL_TOKEN: ${INTERNAL_TOKEN:-change-me-internal-token}
+    restart: unless-stopped
+    deploy: { resources: { limits: { cpus: "2", memory: 1g } } }
+    networks: [backend]          # not published: only reachable by other containers on this network
+
+  # Optional TURN relay so voice/video calls work between users behind strict firewalls / mobile networks.
+  #   docker compose --profile turn up --build     and set in .env:  TURN_URLS=turn:YOUR_PUBLIC_IP:3478   TURN_SECRET=<long random string>
+  coturn:
+    image: coturn/coturn:4.6
+    profiles: ["turn"]
+    network_mode: host
+    command: ["-n", "--log-file=stdout", "--realm=career-navigator", "--use-auth-secret", "--static-auth-secret=${TURN_SECRET:-change-me}", "--no-cli", "--fingerprint", "--min-port=49160", "--max-port=49200"]
+    restart: unless-stopped
+
+volumes:
+  career_data:
+
+networks:
+  edge:
+  backend:
+    internal: false

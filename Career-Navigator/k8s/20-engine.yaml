@@ -1,0 +1,62 @@
+# AI engine: stateless, CPU-bound (CV analysis, learning paths, genetic algorithms, routing, ranking). Scales horizontally.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: engine
+  namespace: career-navigator
+  labels: { app: engine, app.kubernetes.io/part-of: career-navigator }
+spec:
+  replicas: 2
+  strategy: { type: RollingUpdate, rollingUpdate: { maxUnavailable: 0, maxSurge: 1 } }
+  selector: { matchLabels: { app: engine } }
+  template:
+    metadata: { labels: { app: engine, tier: backend } }
+    spec:
+      securityContext: { runAsNonRoot: true, runAsUser: 10001, seccompProfile: { type: RuntimeDefault } }
+      containers:
+        - name: engine
+          image: career-navigator/backend:latest
+          imagePullPolicy: IfNotPresent
+          command: ["uvicorn", "backend.engine_app:app", "--host", "0.0.0.0", "--port", "8001"]
+          ports: [{ name: http, containerPort: 8001 }]
+          env:
+            - { name: SERVICE_NAME, value: engine }
+            - { name: PORT, value: "8001" }
+            - name: INTERNAL_TOKEN
+              valueFrom: { secretKeyRef: { name: career-secrets, key: INTERNAL_TOKEN } }
+          readinessProbe: { httpGet: { path: /ready, port: http }, initialDelaySeconds: 6, periodSeconds: 8, timeoutSeconds: 4 }
+          livenessProbe: { httpGet: { path: /health, port: http }, initialDelaySeconds: 25, periodSeconds: 20, timeoutSeconds: 4, failureThreshold: 4 }
+          resources: { requests: { cpu: 250m, memory: 384Mi }, limits: { cpu: "2", memory: 1Gi } }
+          securityContext: { allowPrivilegeEscalation: false, readOnlyRootFilesystem: true, capabilities: { drop: [ALL] } }
+          volumeMounts: [{ name: tmp, mountPath: /tmp }]
+      volumes: [{ name: tmp, emptyDir: {} }]
+      topologySpreadConstraints:
+        - { maxSkew: 1, topologyKey: kubernetes.io/hostname, whenUnsatisfiable: ScheduleAnyway, labelSelector: { matchLabels: { app: engine } } }
+---
+apiVersion: v1
+kind: Service
+metadata: { name: engine, namespace: career-navigator, labels: { app: engine } }
+spec:
+  type: ClusterIP
+  selector: { app: engine }
+  ports: [{ name: http, port: 8001, targetPort: http }]
+---
+apiVersion: autoscaling/v2
+kind: HorizontalPodAutoscaler
+metadata: { name: engine, namespace: career-navigator }
+spec:
+  scaleTargetRef: { apiVersion: apps/v1, kind: Deployment, name: engine }
+  minReplicas: 2
+  maxReplicas: 8
+  metrics:
+    - type: Resource
+      resource: { name: cpu, target: { type: Utilization, averageUtilization: 65 } }
+  behavior:
+    scaleDown: { stabilizationWindowSeconds: 120 }
+---
+apiVersion: policy/v1
+kind: PodDisruptionBudget
+metadata: { name: engine, namespace: career-navigator }
+spec:
+  minAvailable: 1
+  selector: { matchLabels: { app: engine } }
