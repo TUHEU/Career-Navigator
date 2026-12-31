@@ -1,0 +1,125 @@
+name: Career Navigator CI/CD
+
+on:
+  push:
+    branches: ['**']
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: career-navigator-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  backend-tests:
+    name: Backend unit and integration tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: Career-Navigator
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: Career-Navigator/requirements-dev.txt
+      - name: Install backend and test dependencies
+        run: python -m pip install -r requirements-dev.txt
+      - name: Compile Python sources
+        run: python -m compileall -q backend tests
+      - name: Run unit, API, realtime, contract, and architecture tests
+        run: python -m pytest --cov=backend --cov-report=term
+
+  frontend-tests:
+    name: Frontend tests, typecheck, and build
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: Career-Navigator/frontend
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: Career-Navigator/frontend/package-lock.json
+      - run: npm ci
+      - name: Run frontend unit tests
+        run: npm test
+      - name: Typecheck and build production assets
+        run: npm run build
+
+  security:
+    name: Dependency security audit
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+      - name: Audit Python dependencies
+        working-directory: Career-Navigator
+        run: |
+          python -m pip install -r requirements.txt pip-audit
+          pip-audit -r requirements.txt
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: Career-Navigator/frontend/package-lock.json
+      - name: Audit production npm dependencies
+        working-directory: Career-Navigator/frontend
+        run: |
+          npm ci
+          npm audit --omit=dev --audit-level=high
+
+  container-build:
+    name: Build backend and web containers
+    runs-on: ubuntu-latest
+    needs: [backend-tests, frontend-tests, security]
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+      - name: Build backend image
+        run: docker build --tag career-navigator-backend:ci Career-Navigator
+      - name: Build web image
+        run: docker build --tag career-navigator-web:ci Career-Navigator/frontend
+
+  deploy:
+    name: Deploy production after main passes
+    runs-on: ubuntu-latest
+    needs: [backend-tests, frontend-tests, security, container-build]
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    environment: production
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - name: Configure restricted VPS SSH access
+        env:
+          DEPLOY_KEY: ${{ secrets.VPS_SSH_PRIVATE_KEY }}
+        run: |
+          if [[ -z "$DEPLOY_KEY" ]]; then
+            echo "Add the VPS_SSH_PRIVATE_KEY GitHub Actions secret before enabling automatic deployment." >&2
+            exit 1
+          fi
+          install -d -m 700 "$HOME/.ssh"
+          printf '%s\n' "$DEPLOY_KEY" > "$HOME/.ssh/career-navigator-deploy"
+          chmod 600 "$HOME/.ssh/career-navigator-deploy"
+          install -m 600 Career-Navigator/deploy/known_hosts "$HOME/.ssh/known_hosts"
+      - name: Run the VPS update script
+        run: >-
+          ssh -i "$HOME/.ssh/career-navigator-deploy"
+          -o BatchMode=yes
+          -o IdentitiesOnly=yes
+          -o StrictHostKeyChecking=yes
+          career-navigator-deploy@38.242.246.126
+          sudo -n /usr/bin/bash /opt/career-navigator-showcase/Career-Navigator/update.sh
+
